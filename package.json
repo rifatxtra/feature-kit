@@ -1,0 +1,93 @@
+{
+  "name": "@rifatxtra/feature-kit",
+  "version": "1.0.0",
+  "description": "A collection of reusable React utilities, hooks, and components for Next.js and React projects.",
+  "keywords": [
+    "react",
+    "nextjs",
+    "utilities",
+    "hooks",
+    "components",
+    "modal",
+    "toast",
+    "date",
+    "string",
+    "number",
+    "clipboard",
+    "storage",
+    "validation",
+    "performance",
+    "image-compressor"
+  ],
+  "author": "rifatxtra",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rifatxtra/feature-kit.git"
+  },
+  "homepage": "https://github.com/rifatxtra/feature-kit#readme",
+  "bugs": {
+    "url": "https://github.com/rifatxtra/feature-kit/issues"
+  },
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "dist/index.cjs.js",
+  "module": "dist/index.esm.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.esm.js",
+      "require": "./dist/index.cjs.js"
+    },
+    "./utils": {
+      "import": "./dist/utils.esm.js",
+      "require": "./dist/utils.cjs.js"
+    },
+    "./components": {
+      "import": "./dist/components.esm.js",
+      "require": "./dist/components.cjs.js"
+    },
+    "./contexts": {
+      "import": "./dist/contexts.esm.js",
+      "require": "./dist/contexts.cjs.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rollup -c",
+    "build:watch": "rollup -c --watch",
+    "prepublishOnly": "npm run build",
+    "lint": "eslint src --ext .js,.jsx"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "react-dom": ">=17.0.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.24.0",
+    "@babel/preset-env": "^7.24.0",
+    "@babel/preset-react": "^7.24.0",
+    "@rollup/plugin-babel": "^6.0.4",
+    "@rollup/plugin-commonjs": "^25.0.7",
+    "@rollup/plugin-node-resolve": "^15.2.3",
+    "rollup": "^4.13.0",
+    "rollup-plugin-peer-deps-external": "^2.2.4"
+  },
+  "optionalDependencies": {
+    "apexcharts": "^3.49.0",
+    "@tiptap/react": "^2.3.0",
+    "@tiptap/starter-kit": "^2.3.0",
+    "@tiptap/extension-text-align": "^2.3.0",
+    "@tiptap/extension-bullet-list": "^2.3.0",
+    "@tiptap/extension-ordered-list": "^2.3.0",
+    "@tiptap/extension-heading": "^2.3.0",
+    "@tiptap/extension-paragraph": "^2.3.0",
+    "web-vitals": "^3.5.2"
+  }
+}
