@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { useModal } from "../contexts/ModalContext.jsx";
+import { useModal, useModalState } from "../contexts/ModalContext";
 
 /**
  * Modal Component
@@ -24,7 +24,8 @@ import { useModal } from "../contexts/ModalContext.jsx";
  * openModal(<MyForm />, { size: 'lg' });
  */
 export default function Modal() {
-    const { isOpen, content, options, closeModal } = useModal();
+    const { isOpen, content, options } = useModalState();
+    const { closeModal } = useModal();
 
     // Close on ESC key
     useEffect(() => {

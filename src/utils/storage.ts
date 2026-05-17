@@ -16,6 +16,7 @@
  * storage.set('theme', 'dark');
  */
 export function set(key, value) {
+    if (typeof window === "undefined") return false;
     try {
         const stringValue =
             typeof value === "string" ? value : JSON.stringify(value);
@@ -39,6 +40,7 @@ export function set(key, value) {
  * const theme = storage.get('theme', 'light');
  */
 export function get(key, defaultValue = null) {
+    if (typeof window === "undefined") return defaultValue;
     try {
         const item = localStorage.getItem(key);
         if (item === null) return defaultValue;
@@ -61,6 +63,7 @@ export function get(key, defaultValue = null) {
  * @returns {boolean} Success status
  */
 export function remove(key) {
+    if (typeof window === "undefined") return false;
     try {
         localStorage.removeItem(key);
         return true;
@@ -76,6 +79,7 @@ export function remove(key) {
  * @returns {boolean} Success status
  */
 export function clear() {
+    if (typeof window === "undefined") return false;
     try {
         localStorage.clear();
         return true;
@@ -98,6 +102,7 @@ export function clear() {
  * storage.setWithExpiry('token', 'abc123', 3600);
  */
 export function setWithExpiry(key, value, ttl) {
+    if (typeof window === "undefined") return false;
     try {
         const now = new Date();
         const item = {
@@ -120,6 +125,7 @@ export function setWithExpiry(key, value, ttl) {
  * @returns {any} Stored value or default
  */
 export function getWithExpiry(key, defaultValue = null) {
+    if (typeof window === "undefined") return defaultValue;
     try {
         const itemStr = localStorage.getItem(key);
         if (!itemStr) return defaultValue;

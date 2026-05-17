@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useEffect } from "react";
-import { useToast } from "../contexts/ToastContext.jsx";
+import React, { ReactNode } from "react";
+import { useToastsState, useToast } from "../contexts/ToastContext";
+import type { Toast, ToastType } from "../contexts/ToastContext";
 
-const ICONS = {
+const ICONS: Record<ToastType, ReactNode> = {
     success: (
         <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
             <path
@@ -42,7 +43,14 @@ const ICONS = {
     ),
 };
 
-const TYPE_STYLES = {
+interface ToastStyle {
+    background: string;
+    border: string;
+    color: string;
+    iconColor: string;
+}
+
+const TYPE_STYLES: Record<ToastType, ToastStyle> = {
     success: {
         background: "#f0fdf4",
         border: "1px solid #bbf7d0",
@@ -69,10 +77,15 @@ const TYPE_STYLES = {
     },
 };
 
+interface ToastItemProps {
+    toast: Toast;
+    onRemove: (id: number) => void;
+}
+
 /**
  * Individual Toast item
  */
-function ToastItem({ toast, onRemove }) {
+function ToastItem({ toast, onRemove }: ToastItemProps) {
     const styles = TYPE_STYLES[toast.type] || TYPE_STYLES.info;
 
     return (
@@ -88,7 +101,7 @@ function ToastItem({ toast, onRemove }) {
                 minWidth: "280px",
                 maxWidth: "400px",
                 ...styles,
-            }}
+            } as React.CSSProperties}
         >
             <span style={{ color: styles.iconColor, flexShrink: 0 }}>
                 {ICONS[toast.type]}
@@ -121,12 +134,14 @@ function ToastItem({ toast, onRemove }) {
     );
 }
 
+export interface ToastContainerProps {
+    position?: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left' | 'top-center';
+}
+
 /**
  * Toast Container — renders all active toasts
  *
  * Place this once in your layout. It reads from ToastContext automatically.
- *
- * @param {{ position?: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left' | 'top-center' }} props
  *
  * @example
  * <ToastProvider>
@@ -134,10 +149,11 @@ function ToastItem({ toast, onRemove }) {
  *   <ToastContainer position="top-right" />
  * </ToastProvider>
  */
-export function ToastContainer({ position = "top-right" }) {
-    const { toasts, removeToast } = useToast();
+export function ToastContainer({ position = "top-right" }: ToastContainerProps) {
+    const { toasts } = useToastsState();
+    const { removeToast } = useToast();
 
-    const positionStyles = {
+    const positionStyles: Record<string, React.CSSProperties> = {
         "top-right": { top: "16px", right: "16px" },
         "top-left": { top: "16px", left: "16px" },
         "bottom-right": { bottom: "16px", right: "16px" },
@@ -157,7 +173,7 @@ export function ToastContainer({ position = "top-right" }) {
                     flexDirection: "column",
                     gap: "8px",
                     ...positionStyles[position],
-                }}
+                } as React.CSSProperties}
             >
                 {toasts.map((toast) => (
                     <ToastItem key={toast.id} toast={toast} onRemove={removeToast} />
@@ -173,8 +189,4 @@ export function ToastContainer({ position = "top-right" }) {
     );
 }
 
-/**
- * Default export is the ToastContainer (for convenience).
- * Use ToastProvider + ToastContainer + useToast() for full control.
- */
 export default ToastContainer;

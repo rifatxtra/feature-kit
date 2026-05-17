@@ -7,11 +7,11 @@
 /**
  * Format date to human readable format
  *
- * @param {Date|string} date - Date to format
+ * @param {Date|string|number} date - Date to format
  * @param {string} locale - Locale (default: 'en-US')
  * @returns {string} Formatted date
  */
-export function formatDate(date, locale = "en-US") {
+export function formatDate(date: Date | string | number, locale: string = "en-US"): string {
     const d = new Date(date);
     return d.toLocaleDateString(locale, {
         year: "numeric",
@@ -23,11 +23,11 @@ export function formatDate(date, locale = "en-US") {
 /**
  * Format date with time
  *
- * @param {Date|string} date - Date to format
+ * @param {Date|string|number} date - Date to format
  * @param {string} locale - Locale (default: 'en-US')
  * @returns {string} Formatted date and time
  */
-export function formatDateTime(date, locale = "en-US") {
+export function formatDateTime(date: Date | string | number, locale: string = "en-US"): string {
     const d = new Date(date);
     return d.toLocaleString(locale, {
         year: "numeric",
@@ -41,13 +41,13 @@ export function formatDateTime(date, locale = "en-US") {
 /**
  * Get relative time (e.g., "2 hours ago")
  *
- * @param {Date|string} date - Date to compare
+ * @param {Date|string|number} date - Date to compare
  * @returns {string} Relative time string
  */
-export function timeAgo(date) {
-    const seconds = Math.floor((new Date() - new Date(date)) / 1000);
+export function timeAgo(date: Date | string | number): string {
+    const seconds = Math.floor((new Date().getTime() - new Date(date).getTime()) / 1000);
 
-    const intervals = {
+    const intervals: Record<string, number> = {
         year: 31536000,
         month: 2592000,
         week: 604800,
@@ -65,3 +65,4 @@ export function timeAgo(date) {
 
     return "just now";
 }
+

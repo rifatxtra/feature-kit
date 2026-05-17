@@ -15,10 +15,14 @@
  */
 
 // Utils
-export * from "./utils/index.js";
+export * from "./utils/index";
 
 // Contexts
-export * from "./contexts/index.js";
+export * from "./contexts/index";
 
 // Components
-export * from "./components/index.js";
+export * from "./components/index";
+
+// Layouts
+export * from "./layouts/index";
+

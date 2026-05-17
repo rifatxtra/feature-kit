@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { ModalProvider } from "../contexts/ModalContext.jsx";
-import { ToastProvider } from "../contexts/ToastContext.jsx";
-import Modal from "./Modal.jsx";
-import { ToastContainer } from "./Toast.jsx";
-import LoadingSpinner from "./LoadingSpinner.jsx";
+import { ModalProvider } from "../contexts/ModalContext";
+import { ToastProvider } from "../contexts/ToastContext";
+import Modal from "./Modal";
+import { ToastContainer } from "./Toast";
+import LoadingSpinner from "./LoadingSpinner";
 
 /**
  * MainLayout

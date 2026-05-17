@@ -17,6 +17,9 @@
  * }
  */
 export async function copyToClipboard(text) {
+    // Server-side guard
+    if (typeof window === "undefined" || typeof navigator === "undefined") return false;
+
     // Modern clipboard API (preferred)
     if (navigator.clipboard && window.isSecureContext) {
         try {
@@ -38,6 +41,8 @@ export async function copyToClipboard(text) {
  * @returns {boolean} Success status
  */
 function fallbackCopyToClipboard(text) {
+    if (typeof document === "undefined") return false;
+
     const textArea = document.createElement("textarea");
     textArea.value = text;
     textArea.style.position = "fixed";
@@ -92,6 +97,8 @@ export async function copyWithToast(text, showToast = null) {
  * @returns {Promise<string|null>} Clipboard text or null
  */
 export async function readFromClipboard() {
+    if (typeof window === "undefined" || typeof navigator === "undefined") return null;
+
     if (navigator.clipboard && window.isSecureContext) {
         try {
             const text = await navigator.clipboard.readText();

@@ -1,6 +1,6 @@
 {
   "name": "@rifatxtra/feature-kit",
-  "version": "1.0.0",
+  "version": "1.0.6",
   "description": "A collection of reusable React utilities, hooks, and components for Next.js and React projects.",
   "keywords": [
     "react",
@@ -35,26 +35,46 @@
   },
   "main": "dist/index.cjs.js",
   "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.esm.js",
-      "require": "./dist/index.cjs.js"
+      "require": "./dist/index.cjs.js",
+      "default": "./dist/index.esm.js"
     },
     "./utils": {
+      "types": "./dist/utils.d.ts",
       "import": "./dist/utils.esm.js",
-      "require": "./dist/utils.cjs.js"
+      "require": "./dist/utils.cjs.js",
+      "default": "./dist/utils.esm.js"
     },
     "./components": {
+      "types": "./dist/components.d.ts",
       "import": "./dist/components.esm.js",
-      "require": "./dist/components.cjs.js"
+      "require": "./dist/components.cjs.js",
+      "default": "./dist/components.esm.js"
     },
     "./contexts": {
+      "types": "./dist/contexts.d.ts",
       "import": "./dist/contexts.esm.js",
-      "require": "./dist/contexts.cjs.js"
+      "require": "./dist/contexts.cjs.js",
+      "default": "./dist/contexts.esm.js"
+    },
+    "./layouts": {
+      "types": "./dist/layouts.d.ts",
+      "import": "./dist/layouts.esm.js",
+      "require": "./dist/layouts.cjs.js",
+      "default": "./dist/layouts.esm.js"
     }
+  },
+  "bin": {
+    "feature-kit": "./bin/feature-kit.js"
   },
   "files": [
     "dist",
+    "bin",
+    "src",
     "README.md",
     "LICENSE"
   ],
@@ -67,27 +87,47 @@
   },
   "peerDependencies": {
     "react": ">=17.0.0",
-    "react-dom": ">=17.0.0"
+    "react-dom": ">=17.0.0",
+    "lucide-react": ">=0.200.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.24.0",
     "@babel/preset-env": "^7.24.0",
     "@babel/preset-react": "^7.24.0",
     "@rollup/plugin-babel": "^6.0.4",
     "@rollup/plugin-commonjs": "^25.0.7",
     "@rollup/plugin-node-resolve": "^15.2.3",
+    "globby": "^16.2.0",
     "rollup": "^4.13.0",
-    "rollup-plugin-peer-deps-external": "^2.2.4"
+    "rollup-plugin-dts": "^6.4.1",
+    "rollup-plugin-peer-deps-external": "^2.2.4",
+    "typescript": "^6.0.3"
   },
-  "optionalDependencies": {
-    "apexcharts": "^3.49.0",
+  "dependencies": {
+    "@babel/core": "^7.29.0",
+    "@babel/plugin-transform-typescript": "^7.28.6",
+    "@babel/preset-typescript": "^7.28.5",
+    "@tiptap/core": "^2.3.0",
+    "@tiptap/extension-bullet-list": "^2.3.0",
+    "@tiptap/extension-color": "^2.3.0",
+    "@tiptap/extension-heading": "^2.3.0",
+    "@tiptap/extension-image": "^2.3.0",
+    "@tiptap/extension-link": "^2.3.0",
+    "@tiptap/extension-ordered-list": "^2.3.0",
+    "@tiptap/extension-paragraph": "^2.3.0",
+    "@tiptap/extension-table": "^2.3.0",
+    "@tiptap/extension-table-cell": "^2.3.0",
+    "@tiptap/extension-table-header": "^2.3.0",
+    "@tiptap/extension-table-row": "^2.3.0",
+    "@tiptap/extension-text-align": "^2.3.0",
+    "@tiptap/extension-text-style": "^2.3.0",
+    "@tiptap/pm": "^2.3.0",
     "@tiptap/react": "^2.3.0",
     "@tiptap/starter-kit": "^2.3.0",
-    "@tiptap/extension-text-align": "^2.3.0",
-    "@tiptap/extension-bullet-list": "^2.3.0",
-    "@tiptap/extension-ordered-list": "^2.3.0",
-    "@tiptap/extension-heading": "^2.3.0",
-    "@tiptap/extension-paragraph": "^2.3.0",
+    "apexcharts": "^3.49.0",
+    "chalk": "^5.6.2",
+    "commander": "^14.0.3",
+    "fs-extra": "^11.3.4",
+    "prompts": "^2.4.2",
     "web-vitals": "^3.5.2"
   }
 }

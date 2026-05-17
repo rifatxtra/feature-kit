@@ -10,7 +10,7 @@
  * @param {string} text - Text to slugify
  * @returns {string} Slugified text
  */
-export function slugify(text) {
+export function slugify(text: string | number): string {
     return text
         .toString()
         .toLowerCase()
@@ -27,7 +27,7 @@ export function slugify(text) {
  * @param {number} length - Maximum length
  * @returns {string} Truncated text
  */
-export function truncate(text, length = 100) {
+export function truncate(text: string, length: number = 100): string {
     if (text.length <= length) return text;
     return text.substring(0, length) + "...";
 }
@@ -38,7 +38,7 @@ export function truncate(text, length = 100) {
  * @param {string} text - Text to capitalize
  * @returns {string} Capitalized text
  */
-export function capitalize(text) {
+export function capitalize(text: string): string {
     return text
         .toLowerCase()
         .split(" ")
@@ -52,7 +52,7 @@ export function capitalize(text) {
  * @param {number} length - Length of random string
  * @returns {string} Random string
  */
-export function randomString(length = 10) {
+export function randomString(length: number = 10): string {
     const chars =
         "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
     let result = "";
@@ -61,3 +61,4 @@ export function randomString(length = 10) {
     }
     return result;
 }
+
